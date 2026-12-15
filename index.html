@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сессия 500 — Подготовка к тесту по английскому</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="brand" id="btnHome" type="button" title="На главную">
+          <span class="brand-badge">500</span>
+          <span class="brand-text">
+            <strong>Сессия · English Test</strong>
+            <small>База подготовки · 500 вопросов</small>
+          </span>
+        </button>
+
+        <nav class="nav-tabs" aria-label="Навигация">
+          <button class="nav-tab active" data-view="dashboard" type="button">Главная</button>
+          <button class="nav-tab" data-view="blocks" type="button">Блоки по 50</button>
+          <button class="nav-tab" data-view="catalog" type="button">Все 500 вопросов</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btnTheme" type="button" title="Переключить тему (Светлая / Тёмная)" aria-label="Переключить тему">
+            <span id="themeIcon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+      <!-- VIEW 1: DASHBOARD -->
+      <section id="view-dashboard" class="view active">
+        <div class="hero-card">
+          <div class="hero-top">
+            <div>
+              <span class="eyebrow">Готовность к сессии</span>
+              <h1 class="hero-title">Прокачай все 500 вопросов до 100%</h1>
+              <p class="hero-subtitle">Варианты ответов перемешиваются каждый раз. Прогресс сохраняется автоматически в браузере.</p>
+            </div>
+            <div class="mastery-ring-wrap">
+              <div class="mastery-percent" id="dashMasteryPct">0%</div>
+              <div class="mastery-label">выучено</div>
+            </div>
+          </div>
+
+          <div class="progress-track-lg">
+            <div class="progress-fill-lg" id="dashMasteryBar" style="width: 0%"></div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-pill">
+              <span class="stat-num" id="statMastered">0</span>
+              <span class="stat-desc">Выучено из 500</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-num" id="statRemaining">500</span>
+              <span class="stat-desc">Осталось пройти</span>
+            </div>
+            <div class="stat-pill stat-pill-danger">
+              <span class="stat-num" id="statMistakes">0</span>
+              <span class="stat-desc">Ошибок к разбору</span>
+            </div>
+            <div class="stat-pill stat-pill-warn">
+              <span class="stat-num" id="statBookmarks">0</span>
+              <span class="stat-desc">В избранном</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Modes -->
+        <div class="section-heading">
+          <h2>Выбери режим подготовки</h2>
+        </div>
+
+        <div class="modes-grid">
+          <!-- Exam Simulator -->
+          <div class="mode-card mode-exam">
+            <div class="mode-head">
+              <span class="mode-icon">🎓</span>
+              <span class="mode-tag">Как на сессии</span>
+            </div>
+            <h3>Симулятор экзамена</h3>
+            <p>Случайные вопросы с таймером и проверкой только в конце — точно как в Platonus.</p>
+            <div class="mode-controls">
+              <select id="examCount" class="select-input" aria-label="Количество вопросов">
+                <option value="25">25 вопросов (25 мин)</option>
+                <option value="40" selected>40 вопросов (40 мин)</option>
+                <option value="50">50 вопросов (50 мин)</option>
+                <option value="100">100 вопросов (90 мин)</option>
+              </select>
+              <button class="btn btn-primary" id="btnStartExam" type="button">Начать экзамен</button>
+            </div>
+          </div>
+
+          <!-- Instant Practice -->
+          <div class="mode-card mode-practice">
+            <div class="mode-head">
+              <span class="mode-icon">⚡</span>
+              <span class="mode-tag">Мгновенная проверка</span>
+            </div>
+            <h3>Тренировка</h3>
+            <p>Сразу показывает правильный ответ. Идеально, чтобы быстро выучить всю базу.</p>
+            <div class="mode-controls">
+              <select id="practiceSource" class="select-input" aria-label="Источник вопросов">
+                <option value="unmastered">Невыученные (вперемешку)</option>
+                <option value="all_shuffle">Все 500 (вперемешку)</option>
+                <option value="all_order">Все 500 (по порядку 1–500)</option>
+                <option value="quick_30">Быстрый сет: 30 случайных</option>
+              </select>
+              <button class="btn btn-primary" id="btnStartPractice" type="button">Тренироваться</button>
+            </div>
+          </div>
+
+          <!-- Mistakes -->
+          <div class="mode-card mode-mistakes">
+            <div class="mode-head">
+              <span class="mode-icon">🔥</span>
+              <span class="mode-tag" id="badgeMistakesCount">0 вопросов</span>
+            </div>
+            <h3>Работа над ошибками</h3>
+            <p>Повторяй только те вопросы, где ошибся. После верного ответа вопрос исчезает отсюда.</p>
+            <div class="mode-controls">
+              <button class="btn btn-danger" id="btnStartMistakes" type="button">Исправить ошибки</button>
+            </div>
+          </div>
+
+          <!-- Bookmarks -->
+          <div class="mode-card mode-bookmarks">
+            <div class="mode-head">
+              <span class="mode-icon">⭐</span>
+              <span class="mode-tag" id="badgeBookmarksCount">0 вопросов</span>
+            </div>
+            <h3>Избранные вопросы</h3>
+            <p>Сохраняй звёздочкой сложные или хитрые вопросы и прогоняй их перед самой сдачей.</p>
+            <div class="mode-controls">
+              <button class="btn btn-secondary" id="btnStartBookmarks" type="button">Повторить избранное</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topics Filter -->
+        <div class="section-heading">
+          <h2>Тренировка по темам</h2>
+          <span class="section-hint">Нажми на тему, чтобы прорешать все вопросы по ней</span>
+        </div>
+        <div class="topics-grid" id="topicsGrid"></div>
+
+        <!-- Settings & Progress Management -->
+        <div class="footer-panel">
+          <div class="footer-settings">
+            <label class="toggle-label">
+              <input type="checkbox" id="chkAutoNext">
+              <span>Автопереход к следующему вопросу при верном ответе</span>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="chkShuffleOptions" checked>
+              <span>Перемешивать варианты ответов</span>
+            </label>
+          </div>
+          <div class="footer-actions">
+            <button class="btn btn-ghost btn-sm" id="btnResetProgress" type="button">Сбросить прогресс</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: BLOCKS OF 50 -->
+      <section id="view-blocks" class="view">
+        <div class="view-header">
+          <div>
+            <h1>Блоки по 50 вопросов</h1>
+            <p>Удобный план: 10 блоков × 50 вопросов = вся база. Закрой все 10 блоков зелёным!</p>
+          </div>
+          <label class="toggle-label">
+            <input type="checkbox" id="chkBlockShuffle" checked>
+            <span>Перемешать вопросы внутри блока</span>
+          </label>
+        </div>
+        <div class="blocks-grid" id="blocksGrid"></div>
+      </section>
+
+      <!-- VIEW 3: CATALOG (ALL 500) -->
+      <section id="view-catalog" class="view">
+        <div class="view-header">
+          <div>
+            <h1>Все 500 вопросов</h1>
+            <p>Поиск по вопросам и ответам, фильтрация и режим самопроверки.</p>
+          </div>
+          <div class="catalog-header-actions">
+            <label class="toggle-label">
+              <input type="checkbox" id="chkShowAnswers" checked>
+              <span>Показывать правильные ответы</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar">
+          <input type="search" id="catalogSearch" class="search-input" placeholder="Поиск по тексту вопроса, ответа или номеру (#125)...">
+          <select id="catalogTopic" class="select-input">
+            <option value="all">Все темы</option>
+          </select>
+          <select id="catalogStatus" class="select-input">
+            <option value="all">Любой статус</option>
+            <option value="unmastered">Ещё не выученные</option>
+            <option value="mastered">Выученные</option>
+            <option value="mistakes">С ошибками</option>
+            <option value="bookmarks">В избранном</option>
+          </select>
+        </div>
+
+        <div class="catalog-meta" id="catalogMeta">Показано 500 из 500 вопросов</div>
+        <div class="catalog-list" id="catalogList"></div>
+      </section>
+
+      <!-- VIEW 4: ACTIVE QUIZ / EXAM -->
+      <section id="view-quiz" class="view">
+        <div class="quiz-topbar">
+          <div class="quiz-info">
+            <button class="btn btn-ghost btn-sm" id="btnExitQuiz" type="button">← Выйти</button>
+            <span class="quiz-title" id="quizModeTitle">Тренировка</span>
+          </div>
+          <div class="quiz-metrics">
+            <span class="metric-chip" id="quizCounter">1 / 50</span>
+            <span class="metric-chip metric-good" id="quizScoreChip" title="Правильно">✓ 0</span>
+            <span class="metric-chip metric-bad" id="quizWrongChip" title="Ошибки">✕ 0</span>
+            <span class="metric-chip metric-timer hidden" id="quizTimer">40:00</span>
+            <button class="btn btn-secondary btn-sm" id="btnToggleMap" type="button">Сетка</button>
+          </div>
+        </div>
+
+        <div class="progress-track-sm">
+          <div class="progress-fill-sm" id="quizProgressBar" style="width: 0%"></div>
+        </div>
+
+        <!-- Question Grid Drawer -->
+        <div class="question-map hidden" id="questionMap">
+          <div class="question-map-head">
+            <span>Навигация по вопросам</span>
+            <button class="btn btn-ghost btn-sm" id="btnCloseMap" type="button">Скрыть</button>
+          </div>
+          <div class="question-map-grid" id="questionMapGrid"></div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="question-card">
+          <div class="question-card-meta">
+            <div class="question-badges">
+              <span class="q-id-badge" id="qIdBadge">Вопрос #1</span>
+              <span class="q-topic-badge" id="qTopicBadge">Грамматика</span>
+              <span class="q-page-badge" id="qPageBadge">стр. 1</span>
+            </div>
+            <button class="bookmark-btn" id="btnBookmarkQ" type="button" title="Добавить в избранное (клавиша F)">
+              <span id="bookmarkIcon">☆</span> Избранное
+            </button>
+          </div>
+
+          <div class="question-text" id="questionText"></div>
+
+          <div class="options-list" id="optionsList"></div>
+
+          <div class="feedback-banner hidden" id="feedbackBanner"></div>
+
+          <div class="quiz-footer">
+            <div class="keyboard-hints">
+              Клавиши: <kbd>1</kbd>–<kbd>5</kbd> ответ · <kbd>Enter</kbd> / <kbd>→</kbd> далее · <kbd>F</kbd> избранное
+            </div>
+            <div class="quiz-nav-btns">
+              <button class="btn btn-ghost" id="btnPrevQ" type="button">← Назад</button>
+              <button class="btn btn-primary" id="btnNextQ" type="button">Далее →</button>
+              <button class="btn btn-success hidden" id="btnFinishQuiz" type="button">Завершить тест</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: RESULTS -->
+      <section id="view-results" class="view">
+        <div class="results-card">
+          <div class="results-grade" id="resGrade">A</div>
+          <h1 id="resTitle">Отличный результат!</h1>
+          <p class="results-subtitle" id="resSubtitle"></p>
+
+          <div class="results-stats">
+            <div class="res-stat">
+              <span class="res-stat-val good" id="resCorrect">0</span>
+              <span class="res-stat-lbl">Правильно</span>
+            </div>
+            <div class="res-stat">
+              <span class="res-stat-val bad" id="resWrong">0</span>
+              <span class="res-stat-lbl">Ошибок</span>
+            </div>
+            <div class="res-stat">
+              <span class="res-stat-val" id="resPct">0%</span>
+              <span class="res-stat-lbl">Результат</span>
+            </div>
+            <div class="res-stat">
+              <span class="res-stat-val" id="resTime">0:00</span>
+              <span class="res-stat-lbl">Время</span>
+            </div>
+          </div>
+
+          <div class="results-actions">
+            <button class="btn btn-danger hidden" id="btnRetryWrong" type="button">Прорешать ошибки этого теста</button>
+            <button class="btn btn-primary" id="btnRepeatSession" type="button">Пройти ещё раз</button>
+            <button class="btn btn-secondary" id="btnBackHome" type="button">На главную</button>
+          </div>
+        </div>
+
+        <div class="review-section" id="reviewSection">
+          <div class="review-header">
+            <h2>Разбор ответов</h2>
+            <div class="review-filters">
+              <button class="chip-btn active" data-rfilter="wrong" type="button">Только ошибки</button>
+              <button class="chip-btn" data-rfilter="all" type="button">Все вопросы</button>
+            </div>
+          </div>
+          <div class="review-list" id="reviewList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
